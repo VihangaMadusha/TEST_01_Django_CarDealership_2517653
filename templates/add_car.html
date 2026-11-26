@@ -1,0 +1,17 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+    <title>Add New Car</title> 
+</head> 
+<body> 
+ 
+    <h1>Add New Car</h1> 
+ 
+    <form method="POST"> 
+        {% csrf_token %} 
+        {{ form.as_p }} 
+        <button type="submit">Save Car</button> 
+</form> 
+<a href="{% url 'home' %}">Back to Home</a> 
+</body> 
+</html>

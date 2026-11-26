@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Car Dealership</title>
+</head>
+<body>
+
+    <h1>Available Cars</h1>
+    <a href="{% url 'add_car' %}">Add New Car</a>
+
+    <p>
+        <a href="?available=1">Show only available cars</a> |
+        <a href="{% url 'home' %}">Show all cars</a>
+    </p>
+
+    {% for car in cars %}
+    <div>
+        <h2>{{ car.name }}</h2>
+        <p>Brand: {{ car.brand }}</p>
+        <p>Year: {{ car.year }}</p>
+        <p>Fuel Type: {{ car.fuel_type }}</p>
+        <p>Price: {{ car.price }}</p>
+        <p>{{ car.description }}</p>
+    </div>
+    <hr>
+    {% empty %}
+        <p>No cars available.</p>
+    {% endfor %}
+
+</body>
+</html>
