@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ car.make }} {{ car.model }}</title>
+</head>
+<body>
+    <a href="{% url 'car_list' %}">&larr; Back to Inventory</a>
+    
+    <h2>{{ car.make }} {{ car.model }}</h2>
+    <p><strong>Price:</strong> ${{ car.price }}</p>
+    
+    {% if car.image %}
+        <img src="{{ car.image.url }}" alt="{{ car.make }}" style="max-width: 400px;">
+    {% endif %}
+
+    <hr>
+
+    <h3>Book a Test Drive</h3>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Confirm Booking</button>
+    </form>
+</body>
+</html>

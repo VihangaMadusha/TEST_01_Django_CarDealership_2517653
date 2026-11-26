@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>General Enquiry</title>
+</head>
+<body>
+    <a href="{% url 'car_list' %}">&larr; Back to Inventory</a>
+
+    <h2>Submit a General Enquiry</h2>
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Send Enquiry</button>
+    </form>
+</body>
+</html>
